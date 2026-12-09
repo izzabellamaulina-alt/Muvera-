@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MUVERA — Small Actions. Greater Impact.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e2e8f0; margin: 0; padding: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .app-shell { max-width: 460px; margin: 0 auto; min-height: 100vh; background: #f8fafc; position: relative; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12); }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .animate-slide-up { animation: slideUp 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade { animation: fadeIn 0.18s ease-out; }
+  </style>
+</head>
+<body>
+  <div class="app-shell pb-24">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          M
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-slate-900 text-base tracking-tight leading-none">MUVERA</h1>
+            <span id="adminHeaderBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">ADMIN</span>
+          </div>
+          <p class="text-[11px] text-emerald-700 font-medium leading-tight mt-0.5">Small Actions. Greater Impact.</p>
+        </div>
+      </div>
+      <button onclick="openAdminTrigger()" title="Mode Admin" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center gap-1.5 transition">
+        <svg id="shieldIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+        </svg>
+        <span id="adminHeaderBtnText" class="text-xs font-semibold hidden sm:inline">Admin</span>
+      </button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="px-4 pt-4"></main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 z-30">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[11px] font-semibold">Beranda</span>
+        </button>
+        <button onclick="switchTab('komunitas')" id="nav-komunitas" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m10-4a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0zM9 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="text-[11px] font-semibold">Komunitas</span>
+        </button>
+        <button onclick="switchTab('kirim')" id="nav-kirim" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span class="text-[11px] font-semibold">Kirim</span>
+        </button>
+        <button onclick="switchTab('profil')" id="nav-profil" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"/></svg>
+          <span class="text-[11px] font-semibold">Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade"></div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg max-w-[90vw] text-center"></div>
+
+  <script>
+    const ADMIN_PASS = "belacantik151629";
+    const CATEGORIES = [
+      "Semua",
+      "Volunteer & Sosial",
+      "Lingkungan & Eco",
+      "Kepemudaan & Pendidikan",
+      "Kesehatan Mental",
+      "Hobi & Literasi"
+    ];
+
+    const DEFAULT_COMMUNITIES = [{"id": "c1", "name": "Indorelawan", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@indorelawan", "url": "https://instagram.com/indorelawan", "desc": "Wadah online terbesar yang mempertemukan relawan dengan berbagai organisasi dan aksi sosial di seluruh Indonesia."}, {"id": "c2", "name": "Dompet Dhuafa Volunteer", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@dd_volunteer", "url": "https://instagram.com/dd_volunteer", "desc": "Komunitas relawan kemanusiaan, tanggap bencana, dan pemberdayaan masyarakat di berbagai wilayah Indonesia."}, {"id": "c3", "name": "Indonesia Mengajar", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@ind_mengajar", "url": "https://instagram.com/ind_mengajar", "desc": "Gerakan relawan dan Pengajar Muda untuk memajukan pendidikan dasar di pelosok negeri."}, {"id": "c4", "name": "1001 Buku", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@1001buku", "url": "https://instagram.com/1001buku", "desc": "Jaringan relawan literasi dan taman baca anak untuk menumbuhkan minat baca anak Indonesia."}, {"id": "c5", "name": "Tembokpedia", "category": "Volunteer & Sosial", "city": "Jakarta & Sekitarnya", "platform": "Instagram", "handle": "@tembokpedia", "url": "https://instagram.com/tembokpedia", "desc": "Gerakan relawan seni lukis dan mural edukatif untuk ruang publik dan sekolah."}, {"id": "c6", "name": "IDN Volunteer", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@idnvolunteer", "url": "https://instagram.com/idnvolunteer", "desc": "Pusat informasi kegiatan volunteering, pengabdian masyarakat, dan rekrutmen relawan pemula."}, {"id": "c7", "name": "ID Volunteering", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@idvolunteering", "url": "https://instagram.com/idvolunteering", "desc": "Informasi program relawan nasional, bakti sosial, dan aksi kemanusiaan untuk pelajar serta mahasiswa."}, {"id": "c8", "name": "Turun Tangan", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@turuntangan", "url": "https://instagram.com/turuntangan", "desc": "Gerakan kerelawanan anak muda lintas daerah untuk pendidikan, sosial, dan lingkungan."}, {"id": "c9", "name": "Ketimbang Ngemis", "category": "Volunteer & Sosial", "city": "Jakarta & Nasional", "platform": "Instagram", "handle": "@ketimbang.ngemis.jakarta", "url": "https://instagram.com/ketimbang.ngemis.jakarta", "desc": "Komunitas sosial yang membantu lansia dan pejuang nafkah yang tetap bekerja keras tanpa meminta-minta."}, {"id": "c10", "name": "Aksi Relawan Mandiri (ARM)", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@armha_ipb", "url": "https://instagram.com/armha_ipb", "desc": "Komunitas relawan kemanusiaan untuk aksi tanggap darurat dan pemberdayaan sosial."}, {"id": "c11", "name": "Sahabat Anak", "category": "Volunteer & Sosial", "city": "Jakarta", "platform": "Instagram", "handle": "@sahabatanak", "url": "https://instagram.com/sahabatanak", "desc": "Gerakan relawan pendampingan belajar dan pemenuhan hak anak-anak marjinal di Jakarta."}, {"id": "c12", "name": "Foodbank of Indonesia", "category": "Volunteer & Sosial", "city": "Nasional", "platform": "Instagram", "handle": "@foodbankid", "url": "https://instagram.com/foodbankid", "desc": "Jaringan relawan penyelamat pangan berlebih untuk dibagikan kepada masyarakat membutuhkan."}, {"id": "c13", "name": "Pandawara Group", "category": "Lingkungan & Eco", "city": "Bandung & Nasional", "platform": "Instagram", "handle": "@pandawaragroup", "url": "https://instagram.com/pandawaragroup", "desc": "Komunitas pemuda pelopor aksi nyata bersih-bersih sungai, pantai, dan lingkungan di seluruh Indonesia."}, {"id": "c14", "name": "World Cleanup Day Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@worldcleanupdayindonesia", "url": "https://instagram.com/worldcleanupdayindonesia", "desc": "Gerakan aksi bersih-bersih serentak terbesar di Indonesia untuk mengatasi krisis sampah."}, {"id": "c15", "name": "LindungiHutan", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@lindungihutan", "url": "https://instagram.com/lindungihutan", "desc": "Platform dan komunitas penanaman pohon mangrove serta konservasi hutan bersama relawan muda."}, {"id": "c16", "name": "Zero Waste Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@zerowaste.id_official", "url": "https://instagram.com/zerowaste.id_official", "desc": "Komunitas edukasi dan kampanye gaya hidup minim sampah (zero waste) dalam keseharian."}, {"id": "c17", "name": "Teens Go Green Indonesia", "category": "Lingkungan & Eco", "city": "Jakarta & Nasional", "platform": "Instagram", "handle": "@teensgogreen.id", "url": "https://instagram.com/teensgogreen.id", "desc": "Komunitas khusus remaja dan pelajar yang aktif menggerakkan aksi cinta lingkungan."}, {"id": "c18", "name": "Greenpeace Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@greenpeaceid", "url": "https://instagram.com/greenpeaceid", "desc": "Organisasi kampanye pelestarian hutan, laut, energi bersih, dan keadilan iklim."}, {"id": "c19", "name": "WWF Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@wwf_id", "url": "https://instagram.com/wwf_id", "desc": "Organisasi konservasi alam, perlindungan satwa liar, dan pengurangan polusi plastik."}, {"id": "c20", "name": "Bye Bye Plastic Bags", "category": "Lingkungan & Eco", "city": "Bali & Nasional", "platform": "Instagram", "handle": "@byebyeplasticbags", "url": "https://instagram.com/byebyeplasticbags", "desc": "Gerakan anak muda asal Bali yang mengkampanyekan pengurangan kantong plastik sekali pakai."}, {"id": "c21", "name": "Sea Soldier", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@seasoldier_", "url": "https://instagram.com/seasoldier_", "desc": "Komunitas pelestarian ekosistem laut, aksi bersih pantai, dan edukasi lingkungan pesisir."}, {"id": "c22", "name": "Youth for Climate Change (YFCC)", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@yfcc_id", "url": "https://instagram.com/yfcc_id", "desc": "Jaringan anak muda Indonesia yang fokus pada edukasi dan aksi nyata perubahan iklim."}, {"id": "c23", "name": "Trash Hero Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@trashheroindonesia", "url": "https://instagram.com/trashheroindonesia", "desc": "Komunitas relawan rutin bersih-bersih sampah plastik dan edukasi daur ulang di berbagai kota."}, {"id": "c24", "name": "Dietplastik Indonesia", "category": "Lingkungan & Eco", "city": "Nasional", "platform": "Instagram", "handle": "@idkidietplastik", "url": "https://instagram.com/idkidietplastik", "desc": "Gerakan pengurangan penggunaan plastik sekali pakai melalui kampanye dan kolaborasi publik."}, {"id": "c25", "name": "Young On Top (YOT)", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@youngontop", "url": "https://instagram.com/youngontop", "desc": "Komunitas anak muda besar di bidang pendidikan, kepemimpinan, sosial, lingkungan, dan teknologi."}, {"id": "c26", "name": "Komunitas Kejar Mimpi", "category": "Kepemudaan & Pendidikan", "city": "35 Kota Indonesia", "platform": "Instagram", "handle": "@kejarmimpi.id", "url": "https://instagram.com/kejarmimpi.id", "desc": "Komunitas remaja dan mahasiswa dengan program Goes to School, pengembangan diri, dan aksi sosial."}, {"id": "c27", "name": "Forum Indonesia Muda (FIM)", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@fimnews", "url": "https://instagram.com/fimnews", "desc": "Jaringan pemuda independen se-Indonesia untuk pengembangan kepemimpinan dan kontribusi sosial."}, {"id": "c28", "name": "ASEAN Youth Organization (AYO)", "category": "Kepemudaan & Pendidikan", "city": "Nasional & ASEAN", "platform": "Instagram", "handle": "@aseanyouth.id", "url": "https://instagram.com/aseanyouth.id", "desc": "Wadah pemuda untuk konferensi, webinar internasional, bincang karier, dan pertukaran budaya."}, {"id": "c29", "name": "U-Report Indonesia", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@ureportindonesia", "url": "https://instagram.com/ureportindonesia", "desc": "Platform partisipasi remaja bersama UNICEF untuk menyuarakan isu pendidikan dan sosial."}, {"id": "c30", "name": "Generation Girl", "category": "Kepemudaan & Pendidikan", "city": "Jakarta & Online", "platform": "Instagram", "handle": "@generationgirl.id", "url": "https://instagram.com/generationgirl.id", "desc": "Komunitas nonprofit yang melatih keterampilan teknologi, STEM, dan coding untuk perempuan muda."}, {"id": "c31", "name": "Novo Club", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@novoclub.id", "url": "https://instagram.com/novoclub.id", "desc": "Komunitas mahasiswa dan pelajar untuk inovasi, mentoring karier, dan proyek berdampak sosial."}, {"id": "c32", "name": "IELS Indonesia", "category": "Kepemudaan & Pendidikan", "city": "Online & Nasional", "platform": "Instagram", "handle": "@iels_co", "url": "https://instagram.com/iels_co", "desc": "Komunitas belajar bahasa Inggris, speaking club, dan persiapan studi serta karier internasional."}, {"id": "c33", "name": "AIESEC in Indonesia", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@aiesecindonesia", "url": "https://instagram.com/aiesecindonesia", "desc": "Organisasi kepemimpinan pemuda global dengan program volunteer dan pengembangan soft skill."}, {"id": "c34", "name": "StudentxCEOs", "category": "Kepemudaan & Pendidikan", "city": "Jakarta, Bandung, Surabaya", "platform": "Instagram", "handle": "@studentxceos", "url": "https://instagram.com/studentxceos", "desc": "Komunitas strategis yang menjembatani pelajar dan mahasiswa dengan para pemimpin industri."}, {"id": "c35", "name": "Pemimpin.id", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@pemimpin.indonesia", "url": "https://instagram.com/pemimpin.indonesia", "desc": "Ekosistem belajar kepemimpinan untuk pelajar, mahasiswa, dan profesional muda Indonesia."}, {"id": "c36", "name": "Indonesia Millennial Connect", "category": "Kepemudaan & Pendidikan", "city": "Nasional", "platform": "Instagram", "handle": "@imconnectid", "url": "https://instagram.com/imconnectid", "desc": "Komunitas kolaborasi anak muda untuk pengembangan potensi diri, literasi digital, dan aksi sosial."}, {"id": "c37", "name": "Get Happy", "category": "Kesehatan Mental", "city": "Nasional", "platform": "Instagram", "handle": "@gethappy.id", "url": "https://instagram.com/gethappy.id", "desc": "Komunitas edukasi dan kampanye kesehatan mental yang ramah bagi remaja dan anak muda."}, {"id": "c38", "name": "Lentera Sintas Indonesia", "category": "Kesehatan Mental", "city": "Nasional", "platform": "Instagram", "handle": "@lentera_id", "url": "https://instagram.com/lentera_id", "desc": "Komunitas ruang aman, dukungan sosial, dan edukasi pemulihan trauma bagi para penyintas."}, {"id": "c39", "name": "Into The Light Indonesia", "category": "Kesehatan Mental", "city": "Nasional", "platform": "Instagram", "handle": "@intothelightid", "url": "https://instagram.com/intothelightid", "desc": "Komunitas muda untuk advokasi, riset, dan edukasi kesehatan mental berbasis data."}, {"id": "c40", "name": "Ubah Stigma", "category": "Kesehatan Mental", "city": "Jakarta & Online", "platform": "Instagram", "handle": "@ubahstigma", "url": "https://instagram.com/ubahstigma", "desc": "Gerakan pemuda untuk menghapus stigma terhadap isu kesehatan mental melalui dialog kreatif."}, {"id": "c41", "name": "Satu Persen Community", "category": "Kesehatan Mental", "city": "Online & Nasional", "platform": "Instagram", "handle": "@satupersenofficial", "url": "https://instagram.com/satupersenofficial", "desc": "Komunitas pengembangan diri dan kesehatan mental untuk bertumbuh 1% lebih baik setiap hari."}, {"id": "c42", "name": "Pijar Psikologi", "category": "Kesehatan Mental", "city": "Yogyakarta & Nasional", "platform": "Instagram", "handle": "@pijarpsikologi", "url": "https://instagram.com/pijarpsikologi", "desc": "Wadah edukasi psikologi populer dan dukungan sebaya untuk kesehatan mental generasi muda."}, {"id": "c43", "name": "Menjadi Manusia", "category": "Kesehatan Mental", "city": "Jakarta & Online", "platform": "Instagram", "handle": "@menjadimanusia.id", "url": "https://instagram.com/menjadimanusia.id", "desc": "Ruang berbagi cerita, refleksi hidup, dan dukungan emosional bagi anak muda."}, {"id": "c44", "name": "Komunitas Bermain", "category": "Hobi & Literasi", "city": "Jakarta & Nasional", "platform": "Instagram", "handle": "@komunitasbermain", "url": "https://instagram.com/komunitasbermain", "desc": "Komunitas anak muda yang rutin berkumpul di taman kota memainkan permainan tradisional bersama."}, {"id": "c45", "name": "Baca Bareng Jakarta", "category": "Hobi & Literasi", "city": "Jakarta", "platform": "Instagram", "handle": "@bacabareng.jkt", "url": "https://instagram.com/bacabareng.jkt", "desc": "Komunitas silent reading di taman kota dan ruang publik untuk menumbuhkan kebiasaan membaca."}, {"id": "c46", "name": "IndoRunners", "category": "Hobi & Literasi", "city": "Nasional", "platform": "Instagram", "handle": "@indorunners", "url": "https://instagram.com/indorunners", "desc": "Komunitas lari independen terbesar di Indonesia yang rutin mengadakan lari bareng untuk semua kalangan."}, {"id": "c47", "name": "Bike to Work Indonesia", "category": "Hobi & Literasi", "city": "Nasional", "platform": "Instagram", "handle": "@b2w_indonesia", "url": "https://instagram.com/b2w_indonesia", "desc": "Komunitas pesepeda yang mendorong gaya hidup sehat dan transportasi ramah lingkungan."}, {"id": "c48", "name": "Komunitas Historia Indonesia", "category": "Hobi & Literasi", "city": "Jakarta & Nasional", "platform": "Instagram", "handle": "@indo_historia", "url": "https://instagram.com/indo_historia", "desc": "Komunitas wisata sejarah, edukasi cagar budaya, dan jalan-jalan mengenal sejarah bangsa."}, {"id": "c49", "name": "Jakarta Good Guide", "category": "Hobi & Literasi", "city": "Jakarta", "platform": "Instagram", "handle": "@jktgoodguide", "url": "https://instagram.com/jktgoodguide", "desc": "Komunitas walking tour seru menjelajahi sudut bersejarah dan budaya kota Jakarta."}, {"id": "c50", "name": "Buibu Baca Buku Book Club", "category": "Hobi & Literasi", "city": "Online & Nasional", "platform": "Instagram", "handle": "@buibubacabuku", "url": "https://instagram.com/buibubacabuku", "desc": "Klub buku inklusif yang aktif mengadakan diskusi literasi, bedah buku, dan tantangan membaca."}];
+    const DEFAULT_EVENTS = [{"id": "e1", "title": "Aksi Bersih Pantai & Pilah Sampah Akhir Pekan", "community": "Pandawara Group", "category": "Lingkungan & Eco", "date": "Sabtu, 28 Nov 2026 • 07.00 WIB", "location": "Pantai Marunda, Jakarta Utara", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@pandawaragroup", "url": "https://instagram.com/pandawaragroup", "desc": "Ajak teman-teman sekolah dan komunitasmu untuk turun langsung membersihkan sampah pesisir. Bawa tumbler dan sarung tangan ya! Info titik kumpul lengkap ada di Instagram resmi kami."}, {"id": "e2", "title": "Open Recruitment Relawan Pengajar Akhir Pekan", "community": "Sahabat Anak", "category": "Volunteer & Sosial", "date": "Minggu, 29 Nov 2026 • 09.00 WIB", "location": "Taman Menteng & 6 Wilayah Jakarta", "target": "Pelajar SMA/SMK & Mahasiswa", "platform": "Instagram", "handle": "@sahabatanak", "url": "https://instagram.com/sahabatanak", "desc": "Bantu adik-adik belajar membaca, berhitung, dan bermain kreatif setiap akhir pekan. Cocok untuk pemula yang ingin mulai pengalaman volunteering."}, {"id": "e3", "title": "Tanam 500 Bibit Mangrove untuk Pesisir Utara", "community": "LindungiHutan", "category": "Lingkungan & Eco", "date": "Minggu, 6 Des 2026 • 07.30 WIB", "location": "Ekowisata Mangrove PIK, Jakarta", "target": "Semua Kalangan", "platform": "Instagram", "handle": "@lindungihutan", "url": "https://instagram.com/lindungihutan", "desc": "Aksi penanaman mangrove bersama relawan muda untuk mencegah abrasi. Peserta mendapatkan bibit, edukasi ekosistem, dan e-sertifikat."}, {"id": "e4", "title": "Kejar Mimpi Goes to School: Berani Mulai Karier", "community": "Komunitas Kejar Mimpi", "category": "Kepemudaan & Pendidikan", "date": "Sabtu, 5 Des 2026 • 10.00 WIB", "location": "Online via Zoom & Instagram Live", "target": "Khusus Pelajar SMA/SMK", "platform": "Instagram", "handle": "@kejarmimpi.id", "url": "https://instagram.com/kejarmimpi.id", "desc": "Sesi sharing persiapan karier, pembuatan CV ATS, dan pengembangan soft skill bersama mentor muda inspiratif."}, {"id": "e5", "title": "Silent Reading & Piknik Buku di Taman", "community": "Baca Bareng Jakarta", "category": "Hobi & Literasi", "date": "Minggu, 29 Nov 2026 • 15.30 WIB", "location": "Hutan Kota GBK, Jakarta Pusat", "target": "Semua Kalangan", "platform": "Instagram", "handle": "@bacabareng.jkt", "url": "https://instagram.com/bacabareng.jkt", "desc": "Bawa buku favoritmu dan alas duduk! Kita membaca tenang bersama selama 1 jam, dilanjutkan sesi kenalan dan rekomendasi buku santai."}, {"id": "e6", "title": "7 Hari Challenge Tanpa Plastik Sekali Pakai", "community": "Zero Waste Indonesia", "category": "Lingkungan & Eco", "date": "1 – 7 Des 2026 • Online", "location": "Online (Seluruh Indonesia)", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@zerowaste.id_official", "url": "https://instagram.com/zerowaste.id_official", "desc": "Tantangan seru membawa tumbler, kotak makan, dan tas belanja sendiri selama 7 hari. Bagikan progresmu di IG Story dan tag akun resmi kami."}, {"id": "e7", "title": "Mural Edukasi Bersama untuk Sekolah Dasar", "community": "Tembokpedia", "category": "Volunteer & Sosial", "date": "Sabtu, 12 Des 2026 • 08.00 WIB", "location": "Jakarta Barat", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@tembokpedia", "url": "https://instagram.com/tembokpedia", "desc": "Tidak harus jago menggambar! Cukup bawa semangat kolaborasi untuk mewarnai dinding sekolah agar suasana belajar adik-adik makin ceria."}, {"id": "e8", "title": "Workshop Dasar Coding & UI Design untuk Remaja", "community": "Generation Girl", "category": "Kepemudaan & Pendidikan", "date": "Sabtu, 12 Des 2026 • 13.00 WIB", "location": "Online via Zoom", "target": "Pelajar Perempuan SMP/SMA/SMK", "platform": "Instagram", "handle": "@generationgirl.id", "url": "https://instagram.com/generationgirl.id", "desc": "Belajar dasar HTML, CSS, dan desain aplikasi dari nol bersama mentor industri teknologi secara gratis."}, {"id": "e9", "title": "Ruang Aman: Obrolan Santai Kelola Stres Sekolah", "community": "Get Happy", "category": "Kesehatan Mental", "date": "Minggu, 13 Des 2026 • 16.00 WIB", "location": "Online via Instagram Live & Zoom", "target": "Pelajar & Mahasiswa", "platform": "Instagram", "handle": "@gethappy.id", "url": "https://instagram.com/gethappy.id", "desc": "Diskusi hangat tentang cara menghadapi tekanan ujian, burnout, dan menjaga kesehatan mental dengan dukungan teman sebaya."}, {"id": "e10", "title": "Main Permainan Tradisional Bareng di GBK", "community": "Komunitas Bermain", "category": "Hobi & Literasi", "date": "Minggu, 6 Des 2026 • 07.00 WIB", "location": "Pintu 6 GBK, Jakarta", "target": "Semua Kalangan", "platform": "Instagram", "handle": "@komunitasbermain", "url": "https://instagram.com/komunitasbermain", "desc": "Lepas gadget sejenak! Yuk main bentengan, gobak sodor, dan lompat tali bareng teman baru yang seru dan positif."}, {"id": "e11", "title": "Relawan Distribusi Paket Gizi & Pangan Sehat", "community": "Foodbank of Indonesia", "category": "Volunteer & Sosial", "date": "Sabtu, 19 Des 2026 • 08.00 WIB", "location": "Jakarta Selatan & Tangerang", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@foodbankid", "url": "https://instagram.com/foodbankid", "desc": "Bantu proses sortir dan pembagian paket pangan sehat untuk anak-anak dan lansia di wilayah sekitar."}, {"id": "e12", "title": "Remaja Aksi Iklim: Kampanye Sekolah Minim Sampah", "community": "Teens Go Green Indonesia", "category": "Lingkungan & Eco", "date": "Sabtu, 19 Des 2026 • 09.30 WIB", "location": "Perpustakaan Jakarta, TIM", "target": "Khusus Pelajar", "platform": "Instagram", "handle": "@teensgogreen.id", "url": "https://instagram.com/teensgogreen.id", "desc": "Kumpul bareng aktivis lingkungan remaja untuk merancang gerakan pilah sampah dan bank sampah di sekolah masing-masing."}, {"id": "e13", "title": "YOT Youth Leadership Talkshow 2026", "community": "Young On Top (YOT)", "category": "Kepemudaan & Pendidikan", "date": "Minggu, 20 Des 2026 • 10.00 WIB", "location": "Jakarta & Live Streaming", "target": "Pelajar & Mahasiswa", "platform": "Instagram", "handle": "@youngontop", "url": "https://instagram.com/youngontop", "desc": "Bangun jejaring dan belajar langsung tentang kepemimpinan, public speaking, dan manajemen waktu dari para pembicara muda."}, {"id": "e14", "title": "Sunday Morning Run 5K Pemula Friendly", "community": "IndoRunners", "category": "Hobi & Literasi", "date": "Minggu, 20 Des 2026 • 06.00 WIB", "location": "FX Sudirman, Jakarta", "target": "Semua Kalangan", "platform": "Instagram", "handle": "@indorunners", "url": "https://instagram.com/indorunners", "desc": "Lari santai bareng tanpa harus cepat! Cocok untuk kamu yang baru mulai olahraga lari dan ingin cari teman hidup sehat."}, {"id": "e15", "title": "English Speaking Club: Confidence Boost", "community": "IELS Indonesia", "category": "Kepemudaan & Pendidikan", "date": "Jumat, 11 Des 2026 • 19.00 WIB", "location": "Online via Discord & Zoom", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@iels_co", "url": "https://instagram.com/iels_co", "desc": "Latihan ngobrol bahasa Inggris di lingkungan suportif tanpa takut salah. Ada sesi games dan feedback singkat."}, {"id": "e16", "title": "Relawan Sortir & Donasi Buku untuk Pelosok", "community": "1001 Buku", "category": "Volunteer & Sosial", "date": "Sabtu, 26 Des 2026 • 10.00 WIB", "location": "Sekretariat 1001 Buku, Jakarta", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@1001buku", "url": "https://instagram.com/1001buku", "desc": "Bantu menyortir, mengkatalogkan, dan mengemas buku bacaan anak yang akan dikirim ke taman baca di luar Pulau Jawa."}, {"id": "e17", "title": "Walking Tour Kota Tua: Menelusuri Jejak Batavia", "community": "Jakarta Good Guide", "category": "Hobi & Literasi", "date": "Sabtu, 26 Des 2026 • 08.30 WIB", "location": "Museum Sejarah Jakarta (Kota Tua)", "target": "Semua Kalangan", "platform": "Instagram", "handle": "@jktgoodguide", "url": "https://instagram.com/jktgoodguide", "desc": "Jalan kaki santai sambil mendengarkan cerita sejarah seru Jakarta bersama pemandu lokal berlisensi (sistem pay as you wish)."}, {"id": "e18", "title": "Webinar Literasi Kesehatan Mental Remaja", "community": "Into The Light Indonesia", "category": "Kesehatan Mental", "date": "Minggu, 27 Des 2026 • 14.00 WIB", "location": "Online via Zoom", "target": "Pelajar & Umum", "platform": "Instagram", "handle": "@intothelightid", "url": "https://instagram.com/intothelightid", "desc": "Pelajari cara mengenali tanda kelelahan emosional pada diri sendiri dan teman, serta cara menjadi pendengar yang baik."}];
+
+    const STORAGE_KEYS = {
+      communities: "muvera_communities_v1",
+      events: "muvera_events_v1",
+      bookmarks: "muvera_bookmarks_v1",
+      favorites: "muvera_favorites_v1",
+      userName: "muvera_username_v1",
+      isAdmin: "muvera_is_admin_v1"
+    };
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveData(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const state = {
+      tab: "beranda",
+      profileSubTab: "disimpan",
+      kirimMode: "event",
+      adminSubTab: "komunitas",
+      communities: loadData(STORAGE_KEYS.communities, DEFAULT_COMMUNITIES),
+      events: loadData(STORAGE_KEYS.events, DEFAULT_EVENTS),
+      bookmarks: loadData(STORAGE_KEYS.bookmarks, []),
+      favorites: loadData(STORAGE_KEYS.favorites, []),
+      userName: loadData(STORAGE_KEYS.userName, "Diana"),
+      isAdmin: loadData(STORAGE_KEYS.isAdmin, false),
+      eventSearch: "",
+      eventCategory: "Semua",
+      eventCommunityFilter: "",
+      commSearch: "",
+      commCategory: "Semua",
+      adminSearch: ""
+    };
+
+    function persistAll() {
+      saveData(STORAGE_KEYS.communities, state.communities);
+      saveData(STORAGE_KEYS.events, state.events);
+      saveData(STORAGE_KEYS.bookmarks, state.bookmarks);
+      saveData(STORAGE_KEYS.favorites, state.favorites);
+      saveData(STORAGE_KEYS.userName, state.userName);
+      saveData(STORAGE_KEYS.isAdmin, state.isAdmin);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeUrl(url = "", platform = "Instagram", handle = "") {
+      const trimmed = (url || "").trim();
+      if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+      if (trimmed) return "https://" + trimmed;
+      const cleanHandle = (handle || "").replace(/^@/, "");
+      if (platform === "Instagram" && cleanHandle) return "https://instagram.com/" + cleanHandle;
+      if (platform === "TikTok" && cleanHandle) return "https://tiktok.com/@" + cleanHandle;
+      return "https://instagram.com";
+    }
+
+    function categoryBadgeClass(cat) {
+      switch (cat) {
+        case "Volunteer & Sosial": return "bg-rose-50 text-rose-700 border-rose-200";
+        case "Lingkungan & Eco": return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Kepemudaan & Pendidikan": return "bg-sky-50 text-sky-700 border-sky-200";
+        case "Kesehatan Mental": return "bg-violet-50 text-violet-700 border-violet-200";
+        case "Hobi & Literasi": return "bg-amber-50 text-amber-700 border-amber-200";
+        default: return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function platformColor(platform) {
+      switch (platform) {
+        case "Instagram": return "bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white";
+        case "TikTok": return "bg-slate-900 text-white";
+        case "WhatsApp": return "bg-emerald-600 text-white";
+        case "Linktree": return "bg-lime-600 text-white";
+        default: return "bg-teal-600 text-white";
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function updateHeaderAndNav() {
+      const badge = document.getElementById("adminHeaderBadge");
+      const shield = document.getElementById("shieldIcon");
+      if (state.isAdmin) {
+        badge.classList.remove("hidden");
+        shield.classList.add("text-amber-600");
+      } else {
+        badge.classList.add("hidden");
+        shield.classList.remove("text-amber-600");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("text-emerald-700", "bg-emerald-50");
+        btn.classList.add("text-slate-500");
+      });
+      const activeBtn = document.getElementById("nav-" + state.tab);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-slate-500");
+        activeBtn.classList.add("text-emerald-700", "bg-emerald-50");
+      }
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleBookmark(eventId, e) {
+      if (e) e.stopPropagation();
+      const idx = state.bookmarks.indexOf(eventId);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast("Dihapus dari daftar simpan");
+      } else {
+        state.bookmarks.push(eventId);
+        showToast("Kegiatan disimpan ke Profil");
+      }
+      persistAll();
+      render();
+    }
+
+    function toggleFavorite(commId, e) {
+      if (e) e.stopPropagation();
+      const idx = state.favorites.indexOf(commId);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast("Dihapus dari komunitas favorit");
+      } else {
+        state.favorites.push(commId);
+        showToast("Komunitas ditambahkan ke Favorit");
+      }
+      persistAll();
+      render();
+    }
+
+    function filterEventsByCommunity(commName) {
+      state.eventCommunityFilter = commName;
+      state.eventCategory = "Semua";
+      state.eventSearch = "";
+      state.tab = "beranda";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearCommunityFilter() {
+      state.eventCommunityFilter = "";
+      render();
+    }
+
+    /* ================= RENDER VIEWS ================= */
+    function renderBeranda() {
+      const q = state.eventSearch.toLowerCase();
+      const filtered = state.events.filter(ev => {
+        const matchCat = state.eventCategory === "Semua" || ev.category === state.eventCategory;
+        const matchComm = !state.eventCommunityFilter || ev.community.toLowerCase() === state.eventCommunityFilter.toLowerCase();
+        const matchQ = !q || ev.title.toLowerCase().includes(q) || ev.community.toLowerCase().includes(q) || ev.location.toLowerCase().includes(q) || ev.desc.toLowerCase().includes(q);
+        return matchCat && matchComm && matchQ;
+      });
+
+      return `
+        <div class="space-y-4">
+          <!-- Hero -->
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-4 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">Community & Volunteer Hub</span>
+              <h2 class="text-lg font-extrabold leading-snug">Temukan Aksi Positif & Komunitas di Sekitarmu</h2>
+              <p class="text-xs text-emerald-50 mt-1 leading-relaxed">
+                Cari info volunteer, event komunitas, dan aksi lingkungan—lalu daftar langsung lewat media sosial resmi penyelenggara.
+              </p>
+              <div class="flex items-center gap-3 mt-3 pt-3 border-t border-white/20 text-xs">
+                <div><span class="font-extrabold text-sm">${state.communities.length}</span> <span class="text-emerald-100">Komunitas</span></div>
+                <div class="w-1 h-1 rounded-full bg-white/40"></div>
+                <div><span class="font-extrabold text-sm">${state.events.length}</span> <span class="text-emerald-100">Kegiatan Aktif</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input type="text" value="${escapeHtml(state.eventSearch)}" oninput="state.eventSearch=this.value; render();" placeholder="Cari kegiatan, komunitas, atau kota..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Community Filter Chip -->
+          ${state.eventCommunityFilter ? `
+            <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl text-xs text-emerald-800">
+              <span>Menampilkan kegiatan dari: <strong>${escapeHtml(state.eventCommunityFilter)}</strong></span>
+              <button onclick="clearCommunityFilter()" class="font-bold text-emerald-700 hover:underline ml-2">Reset</button>
+            </div>
+          ` : ""}
+
+          <!-- Category Pills -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${CATEGORIES.map(cat => `
+              <button onclick="state.eventCategory='${cat}'; render();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${state.eventCategory === cat ? "bg-emerald-600 text-white border-emerald-600 shadow-sm" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Event List -->
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Kegiatan Terbaru</h3>
+            <span class="text-xs text-slate-500 font-medium">${filtered.length} kegiatan</span>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+              <p class="text-sm font-bold text-slate-700">Belum ada kegiatan yang cocok</p>
+              <p class="text-xs text-slate-500 mt-1">Coba kata kunci lain atau cek langsung daftar komunitas di tab Komunitas.</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${filtered.map(ev => {
+                const saved = state.bookmarks.includes(ev.id);
+                return `
+                  <div onclick="openEventDetail('${ev.id}')" class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm hover:border-emerald-300 transition cursor-pointer">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryBadgeClass(ev.category)}">${escapeHtml(ev.category)}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(ev.target)}</span>
+                      </div>
+                      <button onclick="toggleBookmark('${ev.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-100 transition ${saved ? "text-emerald-600" : "text-slate-400"}" title="Simpan Kegiatan">
+                        <svg class="w-4 h-4" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                      </button>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mt-2 leading-snug">${escapeHtml(ev.title)}</h4>
+                    <div class="mt-2 flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
+                      <span>${escapeHtml(ev.community)}</span>
+                      <span class="text-slate-300">•</span>
+                      <span class="text-slate-500 font-medium">${escapeHtml(ev.platform)} ${escapeHtml(ev.handle)}</span>
+                    </div>
+                    <div class="mt-2.5 space-y-1 text-xs text-slate-500">
+                      <div class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>${escapeHtml(ev.date)}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>${escapeHtml(ev.location)}</span>
+                      </div>
+                    </div>
+                    ${state.isAdmin ? `
+                      <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-end gap-2" onclick="event.stopPropagation()">
+                        <button onclick="openEditModal('event', '${ev.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">Edit</button>
+                        <button onclick="deleteItem('event', '${ev.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Hapus</button>
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderKomunitas() {
+      const q = state.commSearch.toLowerCase();
+      const filtered = state.communities.filter(c => {
+        const matchCat = state.commCategory === "Semua" || c.category === state.commCategory;
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+            <h2 class="text-base font-extrabold text-slate-900">Direktori Komunitas Indonesia</h2>
+            <p class="text-xs text-slate-500 mt-1">Temukan komunitas positif dan langsung terhubung ke akun media sosial resminya.</p>
+          </div>
+
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input type="text" value="${escapeHtml(state.commSearch)}" oninput="state.commSearch=this.value; render();" placeholder="Cari nama komunitas, kota, atau @akun..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${CATEGORIES.map(cat => `
+              <button onclick="state.commCategory='${cat}'; render();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${state.commCategory === cat ? "bg-emerald-600 text-white border-emerald-600 shadow-sm" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"}">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Daftar Komunitas</h3>
+            <span class="text-xs text-slate-500 font-medium">${filtered.length} komunitas</span>
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map(c => {
+              const fav = state.favorites.includes(c.id);
+              const evCount = state.events.filter(e => e.community.toLowerCase() === c.name.toLowerCase()).length;
+              return `
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryBadgeClass(c.category)}">${escapeHtml(c.category)}</span>
+                        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(c.city)}</span>
+                      </div>
+                      <h4 class="font-bold text-slate-900 text-sm mt-2">${escapeHtml(c.name)}</h4>
+                      <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">${escapeHtml(c.platform)} • ${escapeHtml(c.handle)}</p>
+                    </div>
+                    <button onclick="toggleFavorite('${c.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-100 transition ${fav ? "text-rose-500" : "text-slate-400"}" title="Favoritkan Komunitas">
+                      <svg class="w-5 h-5" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(c.desc)}</p>
+                  <div class="mt-3 flex items-center gap-2">
+                    <a href="${escapeHtml(normalizeUrl(c.url, c.platform, c.handle))}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center text-xs font-bold py-2 px-3 rounded-xl ${platformColor(c.platform)} hover:opacity-95 transition">
+                      Kunjungi ${escapeHtml(c.platform)} ↗
+                    </a>
+                    <button onclick="filterEventsByCommunity('${escapeHtml(c.name).replace(/'/g, "\\'")}')" class="text-xs font-bold py-2 px-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+                      Kegiatan (${evCount})
+                    </button>
+                  </div>
+                  ${state.isAdmin ? `
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-end gap-2">
+                      <button onclick="openEditModal('community', '${c.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">Edit</button>
+                      <button onclick="deleteItem('community', '${c.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Hapus</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKirim() {
+      const isEvent = state.kirimMode === "event";
+      return `
+        <div class="space-y-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+            <h2 class="text-base font-extrabold text-slate-900">Bagikan Info ke MUVERA</h2>
+            <p class="text-xs text-slate-500 mt-1">Punya informasi kegiatan sosial atau komunitas positif? Tambahkan di sini agar makin banyak anak muda yang terhubung.</p>
+            <div class="grid grid-cols-2 gap-2 mt-3 p-1 bg-slate-100 rounded-xl">
+              <button onclick="state.kirimMode='event'; render();" class="py-2 rounded-lg text-xs font-bold transition ${isEvent ? "bg-white text-emerald-700 shadow-sm" : "text-slate-600"}">Info Kegiatan Baru</button>
+              <button onclick="state.kirimMode='community'; render();" class="py-2 rounded-lg text-xs font-bold transition ${!isEvent ? "bg-white text-emerald-700 shadow-sm" : "text-slate-600"}">Tambah Komunitas</button>
+            </div>
+          </div>
+
+          ${isEvent ? `
+            <form onsubmit="submitNewEvent(event)" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kegiatan *</label>
+                <input name="title" required placeholder="Contoh: Aksi Bersih Sungai Akhir Pekan" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Komunitas *</label>
+                  <input name="community" required placeholder="Contoh: Teens Go Green" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                  <select name="category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    ${CATEGORIES.filter(c => c !== "Semua").map(c => `<option value="${c}">${c}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal & Waktu *</label>
+                  <input name="date" required placeholder="Sabtu, 12 Des • 08.00" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi / Kota *</label>
+                  <input name="location" required placeholder="Jakarta / Online" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Target Peserta</label>
+                  <input name="target" value="Pelajar & Umum" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Platform Medsos *</label>
+                  <select name="platform" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Linktree">Linktree</option>
+                    <option value="Website">Website</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Username / Handle *</label>
+                  <input name="handle" required placeholder="@namakomunitas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Link Medsos / Daftar *</label>
+                  <input name="url" required placeholder="https://instagram.com/..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Kegiatan *</label>
+                <textarea name="desc" rows="3" required placeholder="Jelaskan singkat kegiatan dan info pendaftaran..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-sm">
+                Publikasikan Info Kegiatan
+              </button>
+            </form>
+          ` : `
+            <form onsubmit="submitNewCommunity(event)" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Komunitas *</label>
+                <input name="name" required placeholder="Contoh: Pemuda Peduli Sungai" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                  <select name="category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    ${CATEGORIES.filter(c => c !== "Semua").map(c => `<option value="${c}">${c}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kota / Cakupan *</label>
+                  <input name="city" required placeholder="Jakarta / Nasional" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Platform Medsos *</label>
+                  <select name="platform" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Linktree">Linktree</option>
+                    <option value="Website">Website</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Username / Handle *</label>
+                  <input name="handle" required placeholder="@namakomunitas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Link Media Sosial Resmi *</label>
+                <input name="url" required placeholder="https://instagram.com/..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat *</label>
+                <textarea name="desc" rows="3" required placeholder="Ceritakan fokus dan kegiatan positif komunitas ini..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-sm">
+                Tambahkan ke Direktori Komunitas
+              </button>
+            </form>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProfil() {
+      const savedEvents = state.events.filter(e => state.bookmarks.includes(e.id));
+      const favComms = state.communities.filter(c => state.favorites.includes(c.id));
+
+      return `
+        <div class="space-y-4">
+          <!-- Profile Card -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-lg flex items-center justify-center">
+                  ${escapeHtml((state.userName || "M").charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <h2 class="font-extrabold text-slate-900 text-base">${escapeHtml(state.userName)}</h2>
+                  <p class="text-xs text-slate-500">Penggerak Muda MUVERA</p>
+                </div>
+              </div>
+              <button onclick="editUserName()" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl hover:bg-emerald-100">Edit Nama</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                <div class="text-lg font-extrabold text-emerald-700">${savedEvents.length}</div>
+                <div class="text-[11px] font-semibold text-slate-500">Kegiatan Disimpan</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                <div class="text-lg font-extrabold text-rose-600">${favComms.length}</div>
+                <div class="text-[11px] font-semibold text-slate-500">Komunitas Favorit</div>
+              </div>
+            </div>
+
+            <button onclick="openAdminTrigger()" class="w-full mt-3 py-2.5 px-4 rounded-xl border ${state.isAdmin ? "bg-amber-50 border-amber-300 text-amber-800" : "bg-slate-900 border-slate-900 text-white"} font-bold text-xs flex items-center justify-center gap-2 hover:opacity-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
+              <span>${state.isAdmin ? "Buka Panel Admin MUVERA (Aktif)" : "Masuk Mode Admin / Panel Admin"}</span>
+            </button>
+          </div>
+
+          <!-- Sub-tabs -->
+          <div class="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+            <button onclick="state.profileSubTab='disimpan'; render();" class="py-2 rounded-lg text-xs font-bold transition ${state.profileSubTab === 'disimpan' ? "bg-emerald-600 text-white" : "text-slate-600"}">Disimpan</button>
+            <button onclick="state.profileSubTab='favorit'; render();" class="py-2 rounded-lg text-xs font-bold transition ${state.profileSubTab === 'favorit' ? "bg-emerald-600 text-white" : "text-slate-600"}">Favorit</button>
+            <button onclick="state.profileSubTab='tentang'; render();" class="py-2 rounded-lg text-xs font-bold transition ${state.profileSubTab === 'tentang' ? "bg-emerald-600 text-white" : "text-slate-600"}">Tentang</button>
+          </div>
+
+          ${state.profileSubTab === "disimpan" ? `
+            ${savedEvents.length === 0 ? `
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+                <p class="text-sm font-bold text-slate-700">Belum ada kegiatan disimpan</p>
+                <p class="text-xs text-slate-500 mt-1">Tekan ikon bookmark pada kegiatan di Beranda untuk menyimpannya di sini.</p>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${savedEvents.map(ev => `
+                  <div class="bg-white border border-slate-200 rounded-2xl p-4">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryBadgeClass(ev.category)}">${escapeHtml(ev.category)}</span>
+                        <h4 class="font-bold text-slate-900 text-sm mt-1.5">${escapeHtml(ev.title)}</h4>
+                        <p class="text-xs text-emerald-700 font-semibold mt-0.5">${escapeHtml(ev.community)} • ${escapeHtml(ev.handle)}</p>
+                        <p class="text-xs text-slate-500 mt-1">${escapeHtml(ev.date)}</p>
+                      </div>
+                      <button onclick="toggleBookmark('${ev.id}', event)" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+                    </div>
+                    <a href="${escapeHtml(normalizeUrl(ev.url, ev.platform, ev.handle))}" target="_blank" rel="noopener noreferrer" class="mt-3 block w-full text-center text-xs font-bold py-2 rounded-xl ${platformColor(ev.platform)}">
+                      Daftar via ${escapeHtml(ev.platform)} ↗
+                    </a>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          ` : state.profileSubTab === "favorit" ? `
+            ${favComms.length === 0 ? `
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+                <p class="text-sm font-bold text-slate-700">Belum ada komunitas favorit</p>
+                <p class="text-xs text-slate-500 mt-1">Tekan ikon hati pada komunitas di tab Komunitas agar mudah diakses kembali.</p>
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${favComms.map(c => `
+                  <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(c.name)}</h4>
+                      <p class="text-xs text-emerald-700 font-semibold">${escapeHtml(c.platform)} • ${escapeHtml(c.handle)}</p>
+                      <p class="text-[11px] text-slate-500">${escapeHtml(c.city)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <a href="${escapeHtml(normalizeUrl(c.url, c.platform, c.handle))}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-600 text-white">Medsos ↗</a>
+                      <button onclick="toggleFavorite('${c.id}', event)" class="text-xs font-bold text-rose-600 px-2 py-1">Hapus</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          ` : `
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-lg flex items-center justify-center">M</div>
+                <div>
+                  <h3 class="font-extrabold text-slate-900 text-base">Tentang MUVERA</h3>
+                  <p class="text-xs font-bold text-emerald-700">Small Actions. Greater Impact.</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>MUVERA</strong> percaya bahwa setiap anak muda memiliki potensi untuk membawa perubahan, sekecil apa pun langkah yang dimulai.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Kami percaya bahwa perubahan tidak selalu lahir dari tindakan besar, melainkan dari keberanian untuk memulai, kemauan untuk terhubung, dan konsistensi untuk memberikan kontribusi. Melalui MUVERA, kami menghadirkan ruang bagi generasi muda untuk menemukan kesempatan, bergabung dengan komunitas, mengembangkan diri, serta berpartisipasi dalam berbagai kegiatan sosial dan lingkungan.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Karena bagi kami, setiap langkah memiliki arti, setiap kontribusi memiliki nilai, dan setiap individu memiliki kesempatan untuk menciptakan dampak.
+              </p>
+              <div class="pt-2 border-t border-slate-100 text-center">
+                <span class="text-xs font-extrabold text-emerald-700 tracking-wide">MUVERA — Small Actions. Greater Impact.</span>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ================= MODALS ================= */
+    function closeModal() {
+      const root = document.getElementById("modalRoot");
+      root.classList.add("hidden");
+      root.innerHTML = "";
+    }
+
+    function showModal(innerHtml) {
+      const root = document.getElementById("modalRoot");
+      root.innerHTML = `
+        <div class="w-full max-w-[440px] bg-white rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl" onclick="event.stopPropagation()">
+          ${innerHtml}
+        </div>
+      `;
+      root.onclick = closeModal;
+      root.classList.remove("hidden");
+    }
+
+    function openEventDetail(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      const saved = state.bookmarks.includes(ev.id);
+      showModal(`
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${categoryBadgeClass(ev.category)}">${escapeHtml(ev.category)}</span>
+            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(ev.target)}</span>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">✕</button>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mt-3 leading-snug">${escapeHtml(ev.title)}</h3>
+        <p class="text-xs font-bold text-emerald-700 mt-1">${escapeHtml(ev.community)} • ${escapeHtml(ev.platform)} ${escapeHtml(ev.handle)}</p>
+
+        <div class="mt-4 space-y-2 bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-xs text-slate-700">
+          <div><strong class="text-slate-900">Waktu:</strong> ${escapeHtml(ev.date)}</div>
+          <div><strong class="text-slate-900">Lokasi:</strong> ${escapeHtml(ev.location)}</div>
+          <div><strong class="text-slate-900">Target Peserta:</strong> ${escapeHtml(ev.target)}</div>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed mt-4">${escapeHtml(ev.desc)}</p>
+
+        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+          <strong>Info Pendaftaran:</strong> MUVERA adalah pusat informasi & penghubung komunitas. Pendaftaran kegiatan dilakukan langsung melalui akun media sosial resmi penyelenggara di bawah ini.
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2">
+          <a href="${escapeHtml(normalizeUrl(ev.url, ev.platform, ev.handle))}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 rounded-xl font-bold text-sm ${platformColor(ev.platform)} shadow-sm hover:opacity-95 transition">
+            Daftar via ${escapeHtml(ev.platform)} (${escapeHtml(ev.handle)}) ↗
+          </a>
+          <button onclick="toggleBookmark('${ev.id}'); openEventDetail('${ev.id}');" class="w-full py-2.5 rounded-xl font-bold text-xs border ${saved ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-white border-slate-200 text-slate-700"}">
+            ${saved ? "✓ Tersimpan di Profil" : "Simpan Kegiatan"}
+          </button>
+        </div>
+      `);
+    }
+
+    /* ================= ADMIN LOGIC ================= */
+    function openAdminTrigger() {
+      if (state.isAdmin) {
+        openAdminPanel();
+      } else {
+        openAdminLogin();
+      }
+    }
+
+    function openAdminLogin() {
+      showModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-extrabold text-slate-900">Login Mode Admin MUVERA</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">Masukkan password admin untuk mengelola daftar komunitas dan kegiatan.</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div class="relative">
+            <input id="adminPassInput" type="password" required placeholder="Masukkan password admin..." class="w-full pl-3.5 pr-12 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">Lihat</button>
+          </div>
+          <p id="adminPassError" class="hidden text-xs font-semibold text-rose-600">Password salah. Silakan coba lagi.</p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800">Masuk sebagai Admin</button>
+        </form>
+      `);
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("adminPassInput");
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inp = document.getElementById("adminPassInput");
+      const err = document.getElementById("adminPassError");
+      if (inp.value === ADMIN_PASS) {
+        state.isAdmin = true;
+        persistAll();
+        updateHeaderAndNav();
+        showToast("Mode Admin aktif!");
+        openAdminPanel();
+        render();
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      persistAll();
+      closeModal();
+      render();
+      showToast("Keluar dari Mode Admin");
+    }
+
+    function resetAllData() {
+      if (!confirm("Kembalikan semua data komunitas dan kegiatan ke data bawaan awal?")) return;
+      state.communities = JSON.parse(JSON.stringify(DEFAULT_COMMUNITIES));
+      state.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+      persistAll();
+      showToast("Data berhasil dikembalikan ke awal");
+      openAdminPanel();
+      render();
+    }
+
+    function openAdminPanel() {
+      const isComm = state.adminSubTab === "komunitas";
+      const q = state.adminSearch.toLowerCase();
+      const list = isComm
+        ? state.communities.filter(c => !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q))
+        : state.events.filter(e => !q || e.title.toLowerCase().includes(q) || e.community.toLowerCase().includes(q));
+
+      showModal(`
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">MODE ADMIN AKTIF</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">Panel Admin MUVERA</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-3">
+          <button onclick="state.adminSubTab='komunitas'; state.adminSearch=''; openAdminPanel();" class="py-2 rounded-lg text-xs font-bold ${isComm ? "bg-white text-emerald-700 shadow-sm" : "text-slate-600"}">Komunitas (${state.communities.length})</button>
+          <button onclick="state.adminSubTab='kegiatan'; state.adminSearch=''; openAdminPanel();" class="py-2 rounded-lg text-xs font-bold ${!isComm ? "bg-white text-emerald-700 shadow-sm" : "text-slate-600"}">Kegiatan (${state.events.length})</button>
+        </div>
+
+        <div class="flex gap-2 mb-3">
+          <input type="text" value="${escapeHtml(state.adminSearch)}" oninput="state.adminSearch=this.value; openAdminPanel();" placeholder="Cari data..." class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button onclick="openEditModal('${isComm ? "community" : "event"}', null)" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">+ Tambah</button>
+        </div>
+
+        <div class="space-y-2 max-h-[45vh] overflow-y-auto pr-1">
+          ${list.map(item => `
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(isComm ? item.name : item.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(isComm ? item.category + " • " + item.handle : item.community + " • " + item.date)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openEditModal('${isComm ? "community" : "event"}', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">Edit</button>
+                <button onclick="deleteItem('${isComm ? "community" : "event"}', '${item.id}', true)" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Hapus</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+          <button onclick="resetAllData()" class="text-xs font-bold text-slate-500 hover:text-rose-600">Reset Data Awal</button>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Logout Admin</button>
+        </div>
+      `);
+    }
+
+    function openEditModal(type, id) {
+      const isComm = type === "community";
+      const existing = id
+        ? (isComm ? state.communities.find(c => c.id === id) : state.events.find(e => e.id === id))
+        : null;
+
+      if (isComm) {
+        showModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">${existing ? "Edit Komunitas" : "Tambah Komunitas Baru"}</h3>
+            <button onclick="openAdminPanel()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <form onsubmit="saveAdminCommunity(event, '${id || ""}')" class="space-y-3">
+            <input name="name" required value="${escapeHtml(existing?.name || "")}" placeholder="Nama Komunitas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <div class="grid grid-cols-2 gap-2">
+              <select name="category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                ${CATEGORIES.filter(c => c !== "Semua").map(c => `<option value="${c}" ${existing?.category === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+              <input name="city" required value="${escapeHtml(existing?.city || "")}" placeholder="Kota / Nasional" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select name="platform" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                ${["Instagram", "TikTok", "WhatsApp", "Linktree", "Website"].map(p => `<option value="${p}" ${existing?.platform === p ? "selected" : ""}>${p}</option>`).join("")}
+              </select>
+              <input name="handle" required value="${escapeHtml(existing?.handle || "")}" placeholder="@username" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            </div>
+            <input name="url" required value="${escapeHtml(existing?.url || "")}" placeholder="https://instagram.com/..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <textarea name="desc" rows="3" required placeholder="Deskripsi komunitas..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">${escapeHtml(existing?.desc || "")}</textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Simpan Komunitas</button>
+          </form>
+        `);
+      } else {
+        showModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">${existing ? "Edit Kegiatan" : "Tambah Kegiatan Baru"}</h3>
+            <button onclick="openAdminPanel()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <form onsubmit="saveAdminEvent(event, '${id || ""}')" class="space-y-3">
+            <input name="title" required value="${escapeHtml(existing?.title || "")}" placeholder="Judul Kegiatan" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <div class="grid grid-cols-2 gap-2">
+              <input name="community" required value="${escapeHtml(existing?.community || "")}" placeholder="Nama Komunitas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <select name="category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                ${CATEGORIES.filter(c => c !== "Semua").map(c => `<option value="${c}" ${existing?.category === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input name="date" required value="${escapeHtml(existing?.date || "")}" placeholder="Tanggal & Waktu" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <input name="location" required value="${escapeHtml(existing?.location || "")}" placeholder="Lokasi / Kota" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input name="target" value="${escapeHtml(existing?.target || "Pelajar & Umum")}" placeholder="Target Peserta" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <select name="platform" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                ${["Instagram", "TikTok", "WhatsApp", "Linktree", "Website"].map(p => `<option value="${p}" ${existing?.platform === p ? "selected" : ""}>${p}</option>`).join("")}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input name="handle" required value="${escapeHtml(existing?.handle || "")}" placeholder="@username" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+              <input name="url" required value="${escapeHtml(existing?.url || "")}" placeholder="https://instagram.com/..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            </div>
+            <textarea name="desc" rows="3" required placeholder="Deskripsi kegiatan..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">${escapeHtml(existing?.desc || "")}</textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Simpan Kegiatan</button>
+          </form>
+        `);
+      }
+    }
+
+    function saveAdminCommunity(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = {
+        id: id || "c_" + Date.now(),
+        name: fd.get("name").trim(),
+        category: fd.get("category"),
+        city: fd.get("city").trim(),
+        platform: fd.get("platform"),
+        handle: fd.get("handle").trim(),
+        url: fd.get("url").trim(),
+        desc: fd.get("desc").trim()
+      };
+      if (id) {
+        state.communities = state.communities.map(c => c.id === id ? data : c);
+        showToast("Komunitas diperbarui");
+      } else {
+        state.communities.unshift(data);
+        showToast("Komunitas baru ditambahkan");
+      }
+      persistAll();
+      openAdminPanel();
+      render();
+    }
+
+    function saveAdminEvent(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = {
+        id: id || "e_" + Date.now(),
+        title: fd.get("title").trim(),
+        community: fd.get("community").trim(),
+        category: fd.get("category"),
+        date: fd.get("date").trim(),
+        location: fd.get("location").trim(),
+        target: fd.get("target").trim() || "Pelajar & Umum",
+        platform: fd.get("platform"),
+        handle: fd.get("handle").trim(),
+        url: fd.get("url").trim(),
+        desc: fd.get("desc").trim()
+      };
+      if (id) {
+        state.events = state.events.map(ev => ev.id === id ? data : ev);
+        showToast("Kegiatan diperbarui");
+      } else {
+        state.events.unshift(data);
+        showToast("Kegiatan baru ditambahkan");
+      }
+      persistAll();
+      openAdminPanel();
+      render();
+    }
+
+    function deleteItem(type, id, reopenPanel = false) {
+      if (!confirm("Yakin ingin menghapus data ini?")) return;
+      if (type === "community") {
+        state.communities = state.communities.filter(c => c.id !== id);
+        showToast("Komunitas dihapus");
+      } else {
+        state.events = state.events.filter(e => e.id !== id);
+        showToast("Kegiatan dihapus");
+      }
+      persistAll();
+      if (reopenPanel) openAdminPanel();
+      render();
+    }
+
+    /* ================= USER SUBMISSIONS ================= */
+    function submitNewEvent(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.events.unshift({
+        id: "e_" + Date.now(),
+        title: fd.get("title").trim(),
+        community: fd.get("community").trim(),
+        category: fd.get("category"),
+        date: fd.get("date").trim(),
+        location: fd.get("location").trim(),
+        target: fd.get("target").trim() || "Pelajar & Umum",
+        platform: fd.get("platform"),
+        handle: fd.get("handle").trim(),
+        url: fd.get("url").trim(),
+        desc: fd.get("desc").trim()
+      });
+      persistAll();
+      showToast("Info kegiatan berhasil dipublikasikan!");
+      switchTab("beranda");
+    }
+
+    function submitNewCommunity(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.communities.unshift({
+        id: "c_" + Date.now(),
+        name: fd.get("name").trim(),
+        category: fd.get("category"),
+        city: fd.get("city").trim(),
+        platform: fd.get("platform"),
+        handle: fd.get("handle").trim(),
+        url: fd.get("url").trim(),
+        desc: fd.get("desc").trim()
+      });
+      persistAll();
+      showToast("Komunitas baru ditambahkan ke Direktori!");
+      switchTab("komunitas");
+    }
+
+    function editUserName() {
+      const next = prompt("Masukkan nama tampilanmu:", state.userName);
+      if (next && next.trim()) {
+        state.userName = next.trim();
+        persistAll();
+        render();
+        showToast("Nama profil diperbarui");
+      }
+    }
+
+    function render() {
+      updateHeaderAndNav();
+      const main = document.getElementById("mainContent");
+      if (state.tab === "beranda") main.innerHTML = renderBeranda();
+      else if (state.tab === "komunitas") main.innerHTML = renderKomunitas();
+      else if (state.tab === "kirim") main.innerHTML = renderKirim();
+      else if (state.tab === "profil") main.innerHTML = renderProfil();
+    }
+
+    render();
+  </script>
+</body>
+</html>
